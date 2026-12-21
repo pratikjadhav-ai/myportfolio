@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Pratik Jadhav — Digital Marketing Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&amp;family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #050d1a;
+    --deep: #0a1628;
+    --card: #0f1e35;
+    --card2: #122040;
+    --blue: #0ea5e9;
+    --blue2: #38bdf8;
+    --cyan: #06d6c7;
+    --gold: #f59e0b;
+    --text: #e2eaf5;
+    --muted: #7a9bbf;
+    --border: rgba(14,165,233,0.15);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--navy);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 5vw;
+    background: rgba(5,13,26,0.85);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.15rem; color: var(--blue2); letter-spacing: -0.5px; }
+  .nav-links { display: flex; gap: 2.2rem; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.88rem; font-weight: 500; letter-spacing: 0.3px; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--blue2); }
+  .nav-cta {
+    background: var(--blue); color: #fff; text-decoration: none;
+    padding: 0.45rem 1.2rem; border-radius: 6px; font-size: 0.85rem; font-weight: 500;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--blue2); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    padding: 7rem 5vw 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(14,165,233,0.10) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 40% at 20% 80%, rgba(6,214,199,0.07) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0;
+    background-image: linear-gradient(rgba(14,165,233,0.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(14,165,233,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+  .hero-inner { position: relative; z-index: 1; max-width: 1200px; width: 100%; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(14,165,233,0.1); border: 1px solid rgba(14,165,233,0.3);
+    border-radius: 100px; padding: 0.35rem 1rem; margin-bottom: 1.8rem;
+    font-size: 0.78rem; font-weight: 500; color: var(--blue2); letter-spacing: 0.5px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(2.8rem, 6vw, 5rem); line-height: 1.05;
+    letter-spacing: -2px; margin-bottom: 1.2rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 .name-blue { color: var(--blue2); }
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.2rem); color: var(--muted); max-width: 600px;
+    margin-bottom: 2.4rem; font-weight: 300; line-height: 1.7;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.6s 0.3s ease both; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    color: #fff; text-decoration: none; padding: 0.8rem 2rem;
+    border-radius: 8px; font-weight: 600; font-size: 0.95rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 24px rgba(14,165,233,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(14,165,233,0.45); }
+  .btn-outline {
+    border: 1px solid var(--border); color: var(--text); text-decoration: none;
+    padding: 0.8rem 2rem; border-radius: 8px; font-weight: 500; font-size: 0.95rem;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--blue); color: var(--blue2); }
+
+  /* ── HERO STATS STRIP ── */
+  .hero-stats {
+    display: flex; gap: 0; margin-top: 4rem;
+    border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+    animation: fadeUp 0.6s 0.4s ease both;
+    background: rgba(15,30,53,0.6); backdrop-filter: blur(10px);
+  }
+  .hstat {
+    flex: 1; padding: 1.4rem 1.6rem; text-align: center;
+    border-right: 1px solid var(--border);
+    position: relative;
+  }
+  .hstat:last-child { border-right: none; }
+  .hstat-num {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(1.4rem, 2.5vw, 2rem); color: var(--blue2);
+    letter-spacing: -1px; display: block; line-height: 1.1;
+  }
+  .hstat-label { font-size: 0.75rem; color: var(--muted); margin-top: 0.3rem; font-weight: 400; line-height: 1.3; }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ── SECTION WRAPPER ── */
+  section { padding: 6rem 5vw; position: relative; z-index: 1; }
+  .section-label {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 2.5px;
+    color: var(--cyan); text-transform: uppercase; margin-bottom: 0.7rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(1.9rem, 3.5vw, 2.8rem); letter-spacing: -1px;
+    margin-bottom: 1rem; line-height: 1.1;
+  }
+  .section-sub { color: var(--muted); max-width: 560px; font-size: 0.98rem; margin-bottom: 3.5rem; }
+  .max-w { max-width: 1200px; margin: 0 auto; }
+
+  /* ── ABOUT ── */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-avatar {
+    aspect-ratio: 1; border-radius: 20px; overflow: hidden;
+    background: linear-gradient(135deg, var(--card) 0%, var(--card2) 100%);
+    border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .avatar-initials {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 5rem;
+    background: linear-gradient(135deg, var(--blue2), var(--cyan));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: -2px;
+  }
+  .avatar-ring {
+    position: absolute; inset: -1px; border-radius: 20px;
+    background: linear-gradient(135deg, rgba(14,165,233,0.4), rgba(6,214,199,0.2), transparent);
+    pointer-events: none;
+  }
+  .about-text p { color: var(--muted); margin-bottom: 1.2rem; font-size: 0.98rem; line-height: 1.75; }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .about-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.8rem; }
+  .tag {
+    background: rgba(14,165,233,0.08); border: 1px solid rgba(14,165,233,0.2);
+    color: var(--blue2); border-radius: 6px; padding: 0.3rem 0.8rem;
+    font-size: 0.78rem; font-weight: 500;
+  }
+  .tag.gold { background: rgba(245,158,11,0.08); border-color: rgba(245,158,11,0.25); color: var(--gold); }
+
+  /* ── EXPERIENCE ── */
+  .exp-section { background: var(--deep); }
+  .exp-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .exp-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 2rem 2.2rem; position: relative; overflow: hidden;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .exp-card:hover { border-color: rgba(14,165,233,0.4); transform: translateX(4px); }
+  .exp-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: linear-gradient(180deg, var(--blue), var(--cyan));
+    border-radius: 3px 0 0 3px;
+  }
+  .exp-card.freelance::before { background: linear-gradient(180deg, var(--gold), #fcd34d); }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 0.5rem; }
+  .exp-company { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--text); }
+  .exp-period {
+    background: rgba(14,165,233,0.1); border: 1px solid rgba(14,165,233,0.2);
+    color: var(--blue2); border-radius: 6px; padding: 0.25rem 0.75rem; font-size: 0.75rem; font-weight: 600; white-space: nowrap;
+  }
+  .exp-card.freelance .exp-period { background: rgba(245,158,11,0.1); border-color: rgba(245,158,11,0.25); color: var(--gold); }
+  .exp-role { color: var(--cyan); font-size: 0.88rem; font-weight: 500; margin-bottom: 1.2rem; }
+  .exp-card.freelance .exp-role { color: var(--gold); }
+  .exp-points { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+  .exp-points li { display: flex; gap: 0.7rem; font-size: 0.9rem; color: var(--muted); line-height: 1.55; }
+  .exp-points li::before { content: '→'; color: var(--blue); flex-shrink: 0; font-weight: 600; margin-top: 0.02rem; }
+  .exp-card.freelance .exp-points li::before { color: var(--gold); }
+  .exp-points li strong { color: var(--text); font-weight: 500; }
+  .exp-metrics { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.4rem; }
+  .metric-chip {
+    background: rgba(14,165,233,0.08); border: 1px solid rgba(14,165,233,0.2);
+    border-radius: 100px; padding: 0.25rem 0.8rem;
+    font-size: 0.75rem; font-weight: 600; color: var(--blue2);
+  }
+  .metric-chip.gold { background: rgba(245,158,11,0.08); border-color: rgba(245,158,11,0.25); color: var(--gold); }
+
+  /* ── RESULTS / CASE STUDIES ── */
+  .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .result-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 1.8rem; position: relative; overflow: hidden;
+    transition: transform 0.25s, border-color 0.25s;
+  }
+  .result-card:hover { transform: translateY(-4px); border-color: rgba(14,165,233,0.4); }
+  .result-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+  .result-num {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 2.4rem; letter-spacing: -2px; line-height: 1;
+    background: linear-gradient(135deg, var(--blue2), var(--cyan));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 0.3rem;
+  }
+  .result-num.gold-grad {
+    background: linear-gradient(135deg, var(--gold), #fcd34d);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .result-title { font-weight: 600; font-size: 1rem; margin-bottom: 0.5rem; color: var(--text); }
+  .result-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+  .result-glow {
+    position: absolute; top: -40px; right: -40px;
+    width: 120px; height: 120px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(14,165,233,0.12), transparent 70%);
+    pointer-events: none;
+  }
+  .result-glow.gold-glow { background: radial-gradient(circle, rgba(245,158,11,0.12), transparent 70%); }
+
+  /* ── TOOLS ── */
+  .tools-section { background: var(--deep); }
+  .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
+  .tool-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.2rem 1rem; text-align: center;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .tool-card:hover { border-color: rgba(14,165,233,0.4); transform: translateY(-3px); }
+  .tool-icon { font-size: 1.7rem; margin-bottom: 0.5rem; display: block; }
+  .tool-name { font-size: 0.82rem; font-weight: 600; color: var(--text); margin-bottom: 0.2rem; }
+  .tool-cat { font-size: 0.7rem; color: var(--muted); }
+
+  /* ── CHANNELS ── */
+  .channels-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; }
+  .channel-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 1.6rem; transition: transform 0.2s, border-color 0.2s;
+  }
+  .channel-card:hover { transform: translateY(-3px); border-color: rgba(14,165,233,0.35); }
+  .ch-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+  .ch-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.4rem; }
+  .ch-stat { font-size: 0.82rem; color: var(--cyan); font-weight: 600; margin-bottom: 0.6rem; }
+  .ch-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.55; }
+
+  /* ── CONTACT ── */
+  .contact-section { background: var(--deep); }
+  .contact-inner {
+    max-width: 700px; margin: 0 auto; text-align: center;
+  }
+  .contact-cards { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2.5rem; }
+  .contact-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 1.4rem 2rem; text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s;
+    flex: 1; min-width: 180px;
+  }
+  .contact-card:hover { border-color: rgba(14,165,233,0.45); transform: translateY(-3px); }
+  .cc-icon { font-size: 1.6rem; margin-bottom: 0.5rem; display: block; }
+  .cc-label { font-size: 0.7rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.3rem; }
+  .cc-value { font-size: 0.9rem; font-weight: 600; color: var(--blue2); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 5vw; text-align: center;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem; color: var(--muted);
+  }
+  footer span { color: var(--blue2); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .hero-stats { display: grid; grid-template-columns: 1fr 1fr; }
+    .hstat { border-right: none; border-bottom: 1px solid var(--border); }
+    .hstat:nth-child(odd) { border-right: 1px solid var(--border); }
+    .hstat:last-child, .hstat:nth-last-child(2):nth-child(odd) { border-bottom: none; }
+    .nav-links { display: none; }
+    .exp-header { flex-direction: column; }
+  }
+
+  
+  /* ── FIX: bullets were flex rows, splitting bold text from normal text ── */
+  .exp-points li { display: block; position: relative; padding-left: 1.6rem; overflow-wrap: anywhere; }
+  .exp-points li::before { position: absolute; left: 0; top: 0; }
+  /* ── MOBILE FRIENDLY ── */
+  .nav-toggle { display: none; background: none; border: 1px solid var(--border); border-radius: 8px; width: 44px; height: 44px; padding: 0; cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+  .nav-toggle span { display: block; width: 20px; height: 2px; background: var(--blue2); border-radius: 2px; transition: transform .25s, opacity .25s; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  html { -webkit-text-size-adjust: 100%; }
+  a, button { -webkit-tap-highlight-color: transparent; }
+  @media(max-width: 768px) {
+    nav { padding: 0.7rem 1.1rem; padding-top: calc(0.7rem + env(safe-area-inset-top, 0px)); gap: 0.6rem; }
+    .nav-logo { margin-right: auto; }
+    .nav-cta { padding: 0.55rem 1rem; font-size: 0.85rem; }
+    .nav-toggle { display: flex; }
+    .nav-links { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--navy); border-bottom: 1px solid var(--border); padding: 0.4rem 1.1rem 0.8rem; box-shadow: 0 18px 30px rgba(0,0,0,0.5); }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 0.95rem 0; font-size: 1rem; border-bottom: 1px solid var(--border); }
+    .nav-links a:last-child { border-bottom: none; }
+    section { padding: 4rem 1.1rem; }
+    .section-sub { margin-bottom: 2.2rem; }
+    .hero { min-height: 100svh; padding: calc(6rem + env(safe-area-inset-top, 0px)) 1.1rem 3rem; }
+    h1, .hero h1 { font-size: clamp(2.3rem, 11vw, 3rem); letter-spacing: -1px; }
+    .hero-sub { font-size: 1.02rem; }
+    .hero-actions { flex-direction: column; }
+    .hero-actions a { width: 100%; text-align: center; padding: 0.95rem 1.2rem; }
+    .hero-stats { margin-top: 2.5rem; }
+    .hstat { padding: 1.1rem 0.8rem; }
+    .hstat:last-child { grid-column: 1 / -1; border-right: none; }
+    .about-grid { gap: 2rem; }
+    .about-avatar { max-width: 180px; margin: 0 auto; }
+    .avatar-initials { font-size: 3.4rem; }
+    .exp-card { padding: 1.3rem 1.1rem; }
+    .exp-points li { font-size: 0.95rem; }
+    .results-grid, .channels-grid { grid-template-columns: 1fr; }
+    .tools-grid { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+    .contact-cards { flex-direction: column; }
+    .contact-cards > * { width: 100%; min-width: 0; overflow-wrap: anywhere; }
+    footer { padding: 1.6rem 1.1rem calc(1.6rem + env(safe-area-inset-bottom, 0px)); }
+  }
+  @media(max-width: 380px) { .hstat-num { font-size: 1.6rem; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } .reveal { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<!-- NAV -->
+<nav>
+<div class="nav-logo">PJ.</div>
+<div class="nav-links" id="navlinks">
+<a href="#about">About</a>
+<a href="#experience">Experience</a>
+<a href="#results">Results</a>
+<a href="#tools">Tools</a>
+<a href="#contact">Contact</a>
+</div>
+<a class="nav-cta" href="mailto:pratikjadhav915@gmail.com">Hire Me</a>
+<button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
+</nav>
+<!-- HERO -->
+<section class="hero">
+<div class="hero-bg"></div>
+<div class="hero-grid"></div>
+<div class="hero-inner">
+<div class="hero-badge">Open to Brand, Digital Marketing &amp; Team Lead roles</div>
+<h1>Campaign &amp; Brand <span class="name-blue">Marketer.</span></h1>
+<p class="hero-sub">I'm <strong>Pratik Jadhav</strong> — a Mumbai-based campaign and brand marketer with 4+ years across fintech, automotive and travel. From 1,000+ leads at 5nance to 426% SEO growth, I run campaigns end to end and track what they deliver.</p>
+<div class="hero-actions">
+<a class="btn-primary" href="#results">View My Results</a>
+<a class="btn-outline" href="https://www.linkedin.com/in/pratik-jadhav-060269229" target="_blank">LinkedIn Profile</a>
+</div>
+<div class="hero-stats">
+<div class="hstat">
+<span class="hstat-num">4+</span>
+<div class="hstat-label">Years Experience</div>
+</div>
+<div class="hstat">
+<span class="hstat-num">1,000+</span>
+<div class="hstat-label">Leads at 5nance</div>
+</div>
+<div class="hstat">
+<span class="hstat-num">214</span>
+<div class="hstat-label">WhatsApp Campaigns Run</div>
+</div>
+<div class="hstat">
+<span class="hstat-num">2,000+</span>
+<div class="hstat-label">Travel Agents Signed Up</div>
+</div>
+<div class="hstat">
+<span class="hstat-num">+426%</span>
+<div class="hstat-label">Organic Clicks in 7 Months</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ABOUT -->
+<section id="about">
+<div class="max-w">
+<div class="about-grid reveal">
+<div>
+<div class="about-avatar">
+<div class="avatar-initials">PJ</div>
+<div class="avatar-ring"></div>
+</div>
+</div>
+<div class="about-text">
+<div class="section-label">About Me</div>
+<h2 class="section-title">The marketer behind the numbers</h2>
+<p>I'm <strong>Pratik Jadhav</strong>, a Campaign Manager &amp; Brand Strategy Associate based in Mumbai with 4+ years of hands-on experience across fintech, automotive, travel and hospitality.</p>
+<p>At 5nance, a fintech company, I lead a 3-member team and run WhatsApp and email campaigns end to end: 64 campaigns that brought in 680 leads, plus the MF Basket launch that converted 83 customers from 320+ leads. Before that, at <strong>Shivam Autozone</strong>, I ran 121 WhatsApp campaigns, led a 7-member team and grew organic clicks 426% in 7 months.</p>
+<p>I've also run <strong>Meta Ads for a Canada-based travel startup</strong> from scratch: 10 lead-generation campaigns, the best generating 104 leads at CA$0.21 per lead. I believe every rupee and dollar of marketing budget should be accountable.</p>
+<div class="about-tags">
+<span class="tag">🚗 Automotive</span>
+<span class="tag">✈️ Travel Tech</span>
+<span class="tag">💰 Fintech</span>
+<span class="tag gold">🇨🇦 International</span>
+<span class="tag">📍 Mumbai</span>
+<span class="tag">📊 Data-Driven</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- EXPERIENCE -->
+<section class="exp-section" id="experience">
+<div class="max-w">
+<div class="section-label">Career</div>
+<h2 class="section-title">Work Experience</h2>
+<p class="section-sub">4+ years across 5 roles and 4 industries — always delivering measurable results.</p>
+<div class="exp-list">
+<!-- Shivam Autozone -->
+<div class="exp-card reveal">
+<div class="exp-header"><div>
+<div class="exp-company">5nance (Innovage Fintech Pvt. Ltd.)</div>
+<div class="exp-role">Campaign Manager &amp; Brand Strategy Associate  ·  Leads 3-member team</div>
+</div><div class="exp-period">Apr 2026 – Present</div></div>
+<ul class="exp-points">
+<li>Planned and ran <strong>64 WhatsApp and email campaigns</strong>: 680 leads, 293 app downloads and 86,941 messages delivered. Separately ran 18 email campaigns to 26K customers (~800 CTA clicks, 226 app downloads).</li>
+<li>Led market research and pre- and post-launch marketing for <strong>MF Basket</strong>: 320+ leads and <strong>83 customers converted</strong> (campaign ongoing).</li>
+<li>Ran corporate sessions with 5 sales managers across 18+ companies: <strong>163 registrations and 18 product purchases</strong>.</li>
+<li>Built a <strong>brand collaboration assessment tool</strong> and ran cross-branding with Ventura and StockPie.</li>
+<li>Initiated a partner-portal marketing tool and sales-data backend for <strong>campaign and sales reporting</strong>; coordinate sales, product, design and vendors, and own budgets.</li>
+</ul>
+<div class="exp-metrics"><span class="metric-chip">1,000+ Leads</span><span class="metric-chip">83 Customers</span><span class="metric-chip">64 Campaigns</span><span class="metric-chip">163 Registrations</span></div>
+</div><div class="exp-card reveal">
+<div class="exp-header">
+<div>
+<div class="exp-company">Shivam Autozone Pvt. Ltd.</div>
+<div class="exp-role">Sr. Digital Marketing Executive  ·  Led 7-member team  ·  shivamnexa.com</div>
+</div>
+<div class="exp-period">Aug 2024 – Apr 2026</div>
+</div>
+<ul class="exp-points">
+<li>Ran <strong>121 WhatsApp campaigns</strong> on a 3L-contact database (40–50K contacts per campaign monthly, ₹2L+ budget); 59 broadcasts reached <strong>350K+ people</strong> with a peak CTR of 14.6%, driving <strong>3–4 car purchase bookings and 15–20 service bookings a month</strong>.</li>
+<li>Executed <strong>₹3L/month SMS campaigns</strong>; one campaign reached 14,999 contacts (9,391 delivered) driving service centre walk-ins and showroom reactivations.</li>
+<li>Grew <strong>shivamnexa.com organic clicks from 955 → 5,020</strong> and impressions from 181K → 1.17M in 7 months (426% and 546% growth respectively).</li>
+<li>Scaled <strong>organic SEO users from 8,502 → 30,656</strong> — a 260% YoY increase; total monthly users grew from 18K → 38K+.</li>
+<li>Managed <strong>30+ GMB profiles</strong> across Arena, NEXA, Commercial, True Value and MSDS locations in Mumbai, Thane and Palghar.</li>
+<li>Led full <strong>NEXA website revamp</strong> — dedicated landing pages for Grand Vitara, E-Vitara, service booking, test drive, S-Connect + 30+ SEO blogs.</li><li>Led a <strong>7-member team</strong> (4 direct reports, 3 coordinated): workloads, coaching and reviews.</li>
+</ul>
+<div class="exp-metrics">
+<span class="metric-chip">+426% Clicks</span>
+<span class="metric-chip">+546% Impressions</span>
+<span class="metric-chip">350K+ Reached</span>
+<span class="metric-chip">30+ GMB Profiles</span>
+<span class="metric-chip">₹5L+/mo Budget</span>
+<span class="metric-chip">7-Member Team</span>
+</div>
+</div>
+<!-- E Trav Tech -->
+<div class="exp-card reveal">
+<div class="exp-header">
+<div>
+<div class="exp-company">E Trav Tech Ltd.</div>
+<div class="exp-role">Digital Marketing Executive  ·  etrav.in</div>
+</div>
+<div class="exp-period">Jun 2023 – Jul 2024</div>
+</div>
+<ul class="exp-points">
+<li>Ran <strong>93 WhatsApp campaigns</strong> on a 5L-contact database (~1L contacts per campaign monthly, ₹50K–60K budget); <strong>2,000+ travel agents signed up</strong> in a year across WhatsApp and email, driving B2B leads and package bookings.</li>
+<li>Sent <strong>60L emails on Zoho</strong> from a 1Cr+ credit pool for B2B travel campaigns, promoting packages to agents and corporates across India.</li>
+<li>Grew <strong>Instagram @etrav.in from 480 → 2,000+ followers in under 12 months</strong> (4× growth) through reels, creatives, and engagement strategies.</li>
+<li>Built <strong>etrav.in from scratch</strong> with the dev team — replacing a static site with a modern, responsive, SEO-friendly platform.</li>
+<li>Led a 2-member graphic design team managing daily workflows and creative approvals across all campaigns.</li><li>Supported a hospitality client (<strong>Vanveda by Nirvana Resort</strong>) with posts, videos and campaign strategy; ran WhatsApp campaigns to corporate, HNI and ultra-HNI databases.</li>
+</ul>
+<div class="exp-metrics">
+<span class="metric-chip">4× Instagram Growth</span>
+<span class="metric-chip">60L Emails Sent</span>
+<span class="metric-chip">93 WhatsApp Campaigns</span>
+<span class="metric-chip">2,000+ Agents Signed Up</span>
+</div>
+</div>
+<!-- Rdigi House -->
+<div class="exp-card reveal">
+<div class="exp-header">
+<div>
+<div class="exp-company">Rdigi House — Digital Marketing Agency</div>
+<div class="exp-role">Junior SEO Executive</div>
+</div>
+<div class="exp-period">Jul 2022 – Jan 2023</div>
+</div>
+<ul class="exp-points">
+<li>Managed on-page SEO and digital marketing for <strong>e-commerce websites targeting African audiences</strong> — keyword research, meta optimisation, content structuring and link-building via Semrush &amp; Ahrefs.</li>
+<li>Handled agency social media pages and designed creatives to support client campaigns across multiple industries.</li>
+</ul>
+<div class="exp-metrics">
+<span class="metric-chip">Africa E-Commerce</span>
+<span class="metric-chip">Semrush &amp; Ahrefs</span>
+<span class="metric-chip">On-page SEO</span>
+</div>
+</div>
+<!-- Freelance -->
+<div class="exp-card freelance reveal">
+<div class="exp-header">
+<div>
+<div class="exp-company">Shukrana Travel — Calgary, Canada 🇨🇦</div>
+<div class="exp-role">Freelance Digital Marketing Consultant</div>
+</div>
+<div class="exp-period">Jan 2026 – Present</div>
+</div>
+<ul class="exp-points">
+<li>Built the <strong>entire digital presence from zero</strong> for a Canadian travel agency startup — Instagram, Facebook, GMB, website and Meta Ads all launched within 1.5 months.</li>
+<li>Best Meta Ads campaign: <strong>104 leads at CA$0.21/lead</strong> (CA$22.15 spend). Other results: 93 leads at CA$2.46/lead and 58 leads at CA$3.14/lead across 10 campaigns.</li>
+<li>Launched the <strong>@shukrana_travel_agency Instagram</strong> with 14 posts in 1.5 months, with all creatives designed using AI tools.</li>
+<li>Created and optimised GMB profile for local Calgary discovery; managed shukranatravel.ca for visibility and lead conversion.</li>
+</ul>
+<div class="exp-metrics">
+<span class="metric-chip gold">104 Leads @ CA$0.21</span>
+<span class="metric-chip gold">Built from Scratch</span>
+<span class="metric-chip gold">1.5 Months</span>
+<span class="metric-chip gold">10 Campaigns</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- RESULTS -->
+<section id="results">
+<div class="max-w">
+<div class="section-label">Proof of Work</div>
+<h2 class="section-title">Results that speak</h2>
+<p class="section-sub">Figures come from campaign reports, Search Console and platform dashboards at each employer.</p>
+<div class="results-grid">
+<div class="result-card reveal">
+<div class="result-glow"></div>
+<span class="result-icon">📈</span>
+<div class="result-num">426%</div>
+<div class="result-title">SEO Click Growth</div>
+<div class="result-desc">Grew shivamnexa.com clicks from 955 to 5,020 in 7 months. Impressions grew from 181K to 1.17M — 546% increase.</div>
+</div>
+<div class="result-card reveal">
+<div class="result-glow"></div>
+<span class="result-icon">👥</span>
+<div class="result-num">260%</div>
+<div class="result-title">Organic Traffic Growth</div>
+<div class="result-desc">Monthly organic users scaled from 8,502 to 30,656. Total users grew from 18K to 38K+ per month.</div>
+</div>
+<div class="result-card reveal">
+<div class="result-glow"></div>
+<span class="result-icon">📱</span>
+<div class="result-num">350K+</div>
+<div class="result-title">People Reached via WhatsApp</div>
+<div class="result-desc">59 broadcasts in 3 months, part of 121 campaigns on a 3L database. Peak CTR 14.6%. Budget ₹2L+/month. Drove 3–4 car purchase bookings and 15–20 service bookings a month.</div>
+</div>
+<div class="result-card reveal">
+<div class="result-glow gold-glow"></div>
+<span class="result-icon">🎯</span>
+<div class="result-num gold-grad">CA$0.21</div>
+<div class="result-title">Cost Per Lead — Meta Ads</div>
+<div class="result-desc">104 leads at CA$0.21/lead (CA$22.15 spend) for Shukrana Travel, Calgary — best of 10 campaigns, built from zero in 1.5 months.</div>
+</div>
+<div class="result-card reveal">
+<div class="result-glow"></div>
+<span class="result-icon">📍</span>
+<div class="result-num">30+</div>
+<div class="result-title">GMB Profiles Managed</div>
+<div class="result-desc">Arena, NEXA, Commercial, True Value &amp; MSDS locations across Mumbai, Thane &amp; Palghar.</div>
+</div>
+<div class="result-card reveal">
+<div class="result-glow gold-glow"></div>
+<span class="result-icon">📧</span>
+<div class="result-num gold-grad">60L</div>
+<div class="result-title">Emails Sent via Zoho</div>
+<div class="result-desc">B2B email campaigns for E Trav Tech from a 1Cr+ credit pool, promoting travel packages to agents and corporates across India.</div>
+</div>
+<div class="result-card reveal">
+<div class="result-glow"></div>
+<span class="result-icon">📲</span>
+<div class="result-num">4×</div>
+<div class="result-title">Instagram Growth</div>
+<div class="result-desc">Grew @etrav.in from 480 to 2,000+ followers in under 12 months through consistent content, reels, and engagement campaigns.</div>
+</div>
+<div class="result-card reveal">
+<div class="result-glow"></div>
+<span class="result-icon">💬</span>
+<div class="result-num">1,000+</div>
+<div class="result-title">Leads at 5nance</div>
+<div class="result-desc">680 from 64 WhatsApp and email campaigns plus 320+ from the MF Basket launch, which converted 83 customers.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CHANNELS -->
+<section style="background: var(--deep);">
+<div class="max-w">
+<div class="section-label">Expertise</div>
+<h2 class="section-title">Channels I master</h2>
+<p class="section-sub">Multi-channel expertise with proven results across every platform.</p>
+<div class="channels-grid reveal">
+<div class="channel-card">
+<div class="ch-icon">📱</div>
+<div class="ch-name">WhatsApp Marketing</div>
+<div class="ch-stat">214 campaigns | 350K+ people reached</div>
+<div class="ch-desc">Broadcast campaigns on 3L and 5L contact databases for automotive and B2B travel.</div>
+</div>
+<div class="channel-card">
+<div class="ch-icon">🔍</div>
+<div class="ch-name">SEO &amp; Local SEO</div>
+<div class="ch-stat">+426% clicks | 1.17M impressions</div>
+<div class="ch-desc">On-page SEO, keyword strategy, Google Business Profile optimisation and Search Console reporting.</div>
+</div>
+<div class="channel-card">
+<div class="ch-icon">🎯</div>
+<div class="ch-name">Meta Ads</div>
+<div class="ch-stat">104 leads best of 10 campaigns</div>
+<div class="ch-desc">Lead generation campaigns for a Calgary travel agency, built from zero.</div>
+</div>
+<div class="channel-card">
+<div class="ch-icon">📧</div>
+<div class="ch-name">Email Marketing</div>
+<div class="ch-stat">60L emails sent | 1Cr+ credit pool</div>
+<div class="ch-desc">Zoho &amp; Sender B2B email campaigns for travel agents and corporates.</div>
+</div>
+<div class="channel-card">
+<div class="ch-icon">📸</div>
+<div class="ch-name">Social Media</div>
+<div class="ch-stat">480 → 2,000+ followers in under 12 months</div>
+<div class="ch-desc">Instagram, Facebook, Twitter and LinkedIn campaigns; reels and creatives.</div>
+</div>
+<div class="channel-card">
+<div class="ch-icon">🌐</div>
+<div class="ch-name">Website &amp; CRO</div>
+<div class="ch-stat">Landing pages &amp; site revamps</div>
+<div class="ch-desc">Led the shivamnexa.com revamp (model, service, test-drive pages, 30+ SEO blogs); launched etrav.in.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- TOOLS -->
+<section class="tools-section" id="tools">
+<div class="max-w">
+<div class="section-label">Tech Stack</div>
+<h2 class="section-title">Tools I work with</h2>
+<p class="section-sub">From analytics to AI — a complete marketing toolkit.</p>
+<div class="tools-grid reveal">
+<div class="tool-card"><span class="tool-icon">🔎</span><div class="tool-name">Semrush</div><div class="tool-cat">SEO Research</div></div>
+<div class="tool-card"><span class="tool-icon">🔗</span><div class="tool-name">Ahrefs</div><div class="tool-cat">Keyword Analysis</div></div>
+<div class="tool-card"><span class="tool-icon">📊</span><div class="tool-name">Google Analytics 4</div><div class="tool-cat">Web Analytics</div></div>
+<div class="tool-card"><span class="tool-icon">🔍</span><div class="tool-name">Search Console</div><div class="tool-cat">SEO Monitoring</div></div>
+<div class="tool-card"><span class="tool-icon">🎯</span><div class="tool-name">Meta Ads Manager</div><div class="tool-cat">Performance Marketing</div></div>
+<div class="tool-card"><span class="tool-icon">💬</span><div class="tool-name">Quick Reply</div><div class="tool-cat">WhatsApp Campaigns</div></div>
+<div class="tool-card"><span class="tool-icon">📧</span><div class="tool-name">Zoho &amp; Sender</div><div class="tool-cat">Email Marketing</div></div>
+<div class="tool-card"><span class="tool-icon">🎨</span><div class="tool-name">Canva</div><div class="tool-cat">Creative Design</div></div>
+<div class="tool-card"><span class="tool-icon">🤖</span><div class="tool-name">Claude AI</div><div class="tool-cat">AI Assistant</div></div>
+<div class="tool-card"><span class="tool-icon">🎬</span><div class="tool-name">InVideo AI</div><div class="tool-cat">Video Creation</div></div>
+<div class="tool-card"><span class="tool-icon">✨</span><div class="tool-name">Pix Verse</div><div class="tool-cat">AI Image/Video</div></div>
+<div class="tool-card"><span class="tool-icon">📍</span><div class="tool-name">Google My Business</div><div class="tool-cat">Local SEO</div></div>
+<div class="tool-card"><span class="tool-icon">🔗</span><div class="tool-name">Bitly</div><div class="tool-cat">Link Tracking</div></div>
+<div class="tool-card"><span class="tool-icon">📈</span><div class="tool-name">Google Trends</div><div class="tool-cat">Market Research</div></div>
+<div class="tool-card"><span class="tool-icon">👁️</span><div class="tool-name">MS Clarity</div><div class="tool-cat">UX Heatmaps</div></div>
+<div class="tool-card"><span class="tool-icon">✍️</span><div class="tool-name">ChatGPT &amp; Grammarly</div><div class="tool-cat">Content Creation</div></div>
+</div>
+</div>
+</section>
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+<div class="max-w">
+<div class="contact-inner reveal">
+<div class="section-label" style="text-align:center">Let's Connect</div>
+<h2 class="section-title" style="text-align:center">Ready to grow together?</h2>
+<p style="color:var(--muted);font-size:0.98rem;max-width:480px;margin:0 auto 0.5rem;text-align:center">
+        Looking for a digital marketer who delivers real numbers? Let's talk about how I can help your brand grow.
+      </p>
+<div class="contact-cards">
+<a class="contact-card" href="tel:+917045100602">
+<span class="cc-icon">📞</span>
+<div class="cc-label">Phone</div>
+<div class="cc-value">+91 70451 00602</div>
+</a>
+<a class="contact-card" href="mailto:pratikjadhav915@gmail.com">
+<span class="cc-icon">📧</span>
+<div class="cc-label">Email</div>
+<div class="cc-value">pratikjadhav915@gmail.com</div>
+</a>
+<a class="contact-card" href="https://www.linkedin.com/in/pratik-jadhav-060269229" target="_blank">
+<span class="cc-icon">💼</span>
+<div class="cc-label">LinkedIn</div>
+<div class="cc-value">pratik-jadhav</div>
+</a>
+<a class="contact-card" href="https://shivamnexa.com" target="_blank">
+<span class="cc-icon">🌐</span>
+<div class="cc-label">Website Managed</div>
+<div class="cc-value">shivamnexa.com</div>
+</a>
+</div>
+</div>
+</div>
+</section>
+<footer>
+<p>© 2026 <span>Pratik Jadhav</span> — Campaign &amp; Brand Marketer, Mumbai  |  Built with precision, backed by data.</p>
+</footer>
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Animated counters
+  function animateCounter(el, target, suffix='', prefix='') {
+    const isDecimal = target < 10 && !Number.isInteger(target);
+    let start = 0; const duration = 1800;
+    const step = timestamp => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      const current = isDecimal ? (target * ease).toFixed(2) : Math.floor(target * ease);
+      el.textContent = prefix + current.toLocaleString() + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  const statObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const nums = entry.target.querySelectorAll('.hstat-num');
+        nums.forEach(el => {
+          const txt = el.textContent.trim();
+          if (txt === '3+') animateCounter(el, 3, '+');
+          else if (txt === '350K+') animateCounter(el, 350, 'K+');
+          else if (txt === '1.17M+') animateCounter(el, 1.17, 'M+');
+          else if (txt === '30+') animateCounter(el, 30, '+');
+          else if (txt === '104') animateCounter(el, 104);
+          else if (txt === '4+') animateCounter(el, 4, '+');
+          else if (txt === '1,000+') animateCounter(el, 1000, '+');
+          else if (txt === '214') animateCounter(el, 214);
+          else if (txt === '2,000+') animateCounter(el, 2000, '+');
+          else if (txt === '+426%') animateCounter(el, 426, '%', '+');
+        });
+        statObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  const heroStats = document.querySelector('.hero-stats');
+  if (heroStats) statObserver.observe(heroStats);
+
+  // Mobile menu
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinks = document.getElementById('navlinks');
+  if (navToggle && navLinks) {
+    const setMenu = open => { navLinks.classList.toggle('open', open); navToggle.setAttribute('aria-expanded', String(open)); navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
+    navToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  }
+</script>
+</body>
+</html>
